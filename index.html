@@ -1,0 +1,232 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2487.4">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="utf-8" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;ActPLD — Evaluating Point‑Light Biological Motion in MLLMs&lt;/title&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" /&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta property="og:title" content="ActPLD — Evaluating Point‑Light Biological Motion in MLLMs"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta property="og:type" content="website"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta property="og:image" content="assets/teaser.jpg"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta property="og:description" content="Benchmark &amp; findings for action understanding from point‑light displays (PLDs) in multimodal LLMs."/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="theme-color" content="#0ea5e9"/&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>:root{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>--bg: #0b1020; --card: #11172a; --muted: #9fb1d1; --text: #e6eefb;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>--accent: #38bdf8; --accent-2: #a78bfa; --ring: rgba(56, 189, 248, .35);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>--radius: 18px; --shadow: 0 10px 35px rgba(2,8,23,.35); --maxw: 1100px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>*{box-sizing:border-box}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>html,body{margin:0;padding:0}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>body{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>background:</p>
+<p class="p1"><span class="Apple-converted-space">          </span>radial-gradient(1200px 600px at 10% -10%, rgba(56,189,248,.15), transparent 60%),</p>
+<p class="p1"><span class="Apple-converted-space">          </span>radial-gradient(1000px 500px at 110% 10%, rgba(167,139,250,.12), transparent 55%),</p>
+<p class="p1"><span class="Apple-converted-space">          </span>var(--bg);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>color:var(--text); line-height:1.65; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>a{color:var(--accent);text-decoration:none} a:hover{opacity:.9}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.container{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 22px}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.nav{position: sticky; top: 0; z-index: 50; backdrop-filter: saturate(130%) blur(8px);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>background: linear-gradient(180deg, rgba(15,23,42,.85), rgba(15,23,42,.55));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>border-bottom:1px solid rgba(148,163,184,.12);}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.nav-wrap{display:flex;align-items:center;justify-content:space-between;padding:14px 22px}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.brand{display:flex;gap:10px;align-items:center;font-weight:700;letter-spacing:.3px}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.brand .dot{width:10px;height:10px;border-radius:999px;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 0 30px var(--ring)}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.nav a{color:var(--text);opacity:.9} .menu{display:flex;gap:18px}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.hero{padding:76px 0 40px;border-bottom:1px solid rgba(148,163,184,.12)}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.title{font-size: clamp(2rem, 5vw, 3.25rem);line-height:1.1;margin:0 0 14px;font-weight:800}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.subtitle{font-size: clamp(1.05rem, 2.5vw, 1.25rem);color:var(--muted);margin:0 0 18px}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.badges{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 0}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.badge{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:#0f172a;border:1px solid rgba(148,163,184,.15);box-shadow:var(--shadow)}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.badge i{opacity:.9}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.authors{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;color:#dbeafe}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.affils{color:var(--muted);font-size:.95rem}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>section{scroll-margin-top:80px}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.section{padding:44px 0}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.section h2{font-size:1.6rem;margin:0 0 14px}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.section p{margin:0 0 14px}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.grid{display:grid;gap:16px}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.grid.cols-2{grid-template-columns:repeat(auto-fit, minmax(260px, 1fr))}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.grid.cols-3{grid-template-columns:repeat(auto-fit, minmax(220px, 1fr))}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.card{background:var(--card);border:1px solid rgba(148,163,184,.10);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.card .cover{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#0b1220}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.card .pad{padding:16px}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>pre{background:#0a1223;border:1px solid rgba(148,163,184,.15);border-radius:12px;padding:16px;overflow:auto}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>code{font-family: ui-monospace,Menlo,Monaco,Consolas,monospace;color:#cbd5e1}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>footer{padding:40px 0 80px;border-top:1px solid rgba(148,163,184,.12);color:var(--muted)}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.row{display:flex;flex-wrap:wrap;gap:22px;align-items:center}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.grow{flex:1 1 400px}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.btn{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:12px;background:linear-gradient(135deg, var(--accent), var(--accent-2));color:#06121f;font-weight:700;border:none;box-shadow:var(--shadow)}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.btn:hover{filter:saturate(1.05)}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.muted{color:var(--muted)} .center{text-align:center}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>@media (max-width: 640px){.badges{gap:8px}.brand span{display:none}}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;body&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;nav class="nav"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="container nav-wrap"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="brand"&gt;&lt;span class="dot"&gt;&lt;/span&gt;&lt;a href="#top"&gt;&lt;strong&gt;ActPLD&lt;/strong&gt; Benchmark&lt;/a&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="menu"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;a href="#glance"&gt;Glance&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;a href="#abstract"&gt;Abstract&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;a href="#results"&gt;Results&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;a href="#bibtex"&gt;BibTeX&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;a href="#resources"&gt;Resources&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/nav&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;header id="top" class="hero"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h1 class="title"&gt;ActPLD: Evaluating Point‑Light Biological Motion in Multimodal LLMs &lt;span class="muted"&gt;Benchmark &amp; Findings&lt;/span&gt;&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="subtitle"&gt;Akila Kadambi, Marco Iacoboni, Lisa Aziz‑Zadeh, Srini Narayanan · UCLA · USC · UCLA‑CDU Dana Center · Google DeepMind&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="badges"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;a class="badge" href="#" target="_blank" rel="noopener"&gt;&lt;i class="fa-brands fa-github"&gt;&lt;/i&gt;&lt;span&gt;Code (coming soon)&lt;/span&gt;&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;a class="badge" href="#" target="_blank" rel="noopener"&gt;&lt;i class="fa-solid fa-file-lines"&gt;&lt;/i&gt;&lt;span&gt;Preprint&lt;/span&gt;&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;a class="badge" href="#" target="_blank" rel="noopener"&gt;&lt;i class="fa-solid fa-globe"&gt;&lt;/i&gt;&lt;span&gt;Dataset/Benchmark&lt;/span&gt;&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="section" style="padding-top:24px"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;img class="cover" src="assets/teaser.jpg" alt="Teaser: PLD examples" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="glance" class="section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2&gt;A Glance&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="muted"&gt;Point‑light displays (PLDs) isolate motion cues by removing object/texture context, providing a clean probe of action understanding. We evaluate single‑actor and social‑interaction PLDs built from motion‑capture sequences.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="grid cols-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;figure class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;img class="cover" src="assets/example-1.jpg" alt="Single actor PLD"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;figcaption class="pad"&gt;Single‑actor PLD (e.g., dancing).&lt;/figcaption&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/figure&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;figure class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;img class="cover" src="assets/example-2.jpg" alt="Social interaction PLD"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;figcaption class="pad"&gt;Social interaction (e.g., high‑five).&lt;/figcaption&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/figure&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;figure class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;img class="cover" src="assets/example-3.jpg" alt="Frames montage"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;figcaption class="pad"&gt;Eight‑frame montage (128×128) used in evaluation.&lt;/figcaption&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/figure&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="abstract" class="section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="grow"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h2&gt;Abstract&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>Humans can extract rich semantic information from minimal visual cues, as demonstrated by point‑light displays (PLDs), which consist of sparse sets of dots localized to key joints of the human body. In contrast, MLLMs currently lack the structural and semantic abstraction required to interpret human motion. Since PLDs isolate body motion as the sole source of meaning, they represent key stimuli for testing the constraints of action understanding in these systems.</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>We introduce &lt;strong&gt;ActPLD&lt;/strong&gt;, the first benchmark to evaluate action processing in MLLMs from PLDs, spanning single‑actor and socially interacting displays. We assess (i) action classification and (ii) intent inference via 3‑alternative forced choice (3‑AFC) and chain‑of‑thought description matching. Across state‑of‑the‑art models, performance remains close to chance on both tasks, revealing fundamental gaps in action and spatiotemporal understanding relative to human performance near ceiling.</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="card grow"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;img class="cover" src="assets/figure-1-pld.jpg" alt="Point‑light display teaser"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="pad"&gt;&lt;strong&gt;Figure 1:&lt;/strong&gt; PLDs built from CMU motion‑capture and communicative interaction sets.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="results" class="section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2&gt;Results&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="grid cols-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;article class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;img class="cover" src="assets/result-single-actor.jpg" alt="Single actor results"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="pad"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;h3 style="margin:.25rem 0 0.4rem"&gt;Single‑Actor PLDs&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;p class="muted"&gt;Human ≈93% (3‑AFC). Models cluster around 34–41% (3‑AFC) and low‑to‑mid‑30s on description matching, indicating sparse‑motion limitations.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/article&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;article class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;img class="cover" src="assets/result-social.jpg" alt="Social interaction results"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="pad"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;h3 style="margin:.25rem 0 0.4rem"&gt;Social Interactions&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;p class="muted"&gt;Human ≈96.5%. Models range ≈28–50%. Gemini 2.5 Pro attains the highest mean on social interactions (~50% 3‑AFC); others remain well below human performance.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/article&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card" style="margin-top:16px"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="pad"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h3 style="margin-top:0"&gt;Key Takeaways&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;li&gt;MLLMs underperform humans by large margins on sparse biological motion.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;li&gt;Social context boosts model scores more than single‑actor clips.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;li&gt;CoT verbosity ≠ correctness: weak 3‑AFC/CoT link for single‑actor, strong for social.&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="bibtex" class="section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2&gt;BibTeX&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;pre&gt;&lt;code&gt;@misc{kadambi_actpld_2025,</p>
+<p class="p1"><span class="Apple-converted-space">  </span>title<span class="Apple-converted-space">        </span>= {ActPLD: Evaluating Point-Light Biological Motion in Multimodal LLMs},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>author <span class="Apple-converted-space">      </span>= {Kadambi, Akila and Iacoboni, Marco and Aziz-Zadeh, Lisa and Narayanan, Srini},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>year <span class="Apple-converted-space">        </span>= {2025},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>note <span class="Apple-converted-space">        </span>= {Preprint},</p>
+<p class="p1">}&lt;/code&gt;&lt;/pre&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="resources" class="section"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2&gt;Resources&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;li&gt;&lt;a href="#" target="_blank" rel="noopener"&gt;Preprint (coming soon)&lt;/a&gt;&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;li&gt;&lt;a href="#" target="_blank" rel="noopener"&gt;Benchmark / Data (coming soon)&lt;/a&gt;&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;li&gt;&lt;a href="#" target="_blank" rel="noopener"&gt;License&lt;/a&gt;&lt;/li&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;footer class="center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;© &lt;span id="y"&gt;&lt;/span&gt; Authors. Website content under &lt;a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener"&gt;CC BY‑SA 4.0&lt;/a&gt;. Design inspired by popular research sites.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/footer&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.querySelectorAll('a[href^="#"]').forEach(a=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>a.addEventListener('click',e=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const id = a.getAttribute('href');</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const el = document.querySelector(id);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth', block:'start'}); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('y').textContent = new Date().getFullYear();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
